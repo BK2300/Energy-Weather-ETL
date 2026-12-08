@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.idea/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+/data/*
+!/data/README.md

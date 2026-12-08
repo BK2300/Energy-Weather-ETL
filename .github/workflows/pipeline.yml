@@ -1,0 +1,23 @@
+name: Validate portfolio prototype
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BLAKEDATA_MODE: demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python code/run_pipeline.py --mode demo
+      - run: jupyter nbconvert --to notebook --execute --inplace code/01_Discovery.ipynb code/02_EDA.ipynb
